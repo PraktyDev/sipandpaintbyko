@@ -1,4 +1,4 @@
-import { varunaPackages, brownLabelPackages, WA, W, AI } from '../lib/packages';
+import { varunaPackages, brownLabelPackages, ekoSpinPackages, WA, W, AI } from '../lib/packages';
 
 function Panel({ k, venue }) {
   const msg = `Hi KO, I\u2019d like to book ${k.n} (${k.t}, ${k.p} per person) at ${venue}.`;
@@ -10,7 +10,7 @@ function Panel({ k, venue }) {
       <p className="sub">{k.u || 'per person, tax inclusive. ' + k.s}</p>
       <ul>
         {k.own ? (
-          k.l.map((x) => <li key={x}>{x}</li>)
+          k.l.map((x) => Array.isArray(x) ? <li key={x[0]}><b>{x[0]}:</b> {x[1]}</li> : <li key={x}>{x}</li>)
         ) : (
           <>
             {k.l.map(([a, b]) => (
@@ -32,13 +32,22 @@ export default function Packages() {
       <div className="wrap">
         <h2 className="rv">Pick your canvas.</h2>
         <p>Prices are per person, in Naira.</p>
-        <h3 className="vh">At Varuna by the Good Beach</h3>
+        <div className="pk-jump" aria-label="Jump to a venue's packages">
+          <a href="#varuna-packages">Varuna · Abuja</a>
+          <a href="#brown-label-packages">Brown Label · Abuja</a>
+          <a href="#eko-spin-packages">Eko Spin · Lagos</a>
+        </div>
+        <h3 className="vh" id="varuna-packages">At Varuna by the Good Beach</h3>
         <div className="pk-grid">
           {varunaPackages.map((k) => <Panel key={k.n} k={k} venue="Varuna by the Good Beach" />)}
         </div>
         <h3 className="vh" id="brown-label-packages">At Brown Label, Wuse Zone 6</h3>
         <div className="pk-grid two">
           {brownLabelPackages.map((k) => <Panel key={k.n} k={k} venue="Brown Label, Wuse Zone 6" />)}
+        </div>
+        <h3 className="vh" id="eko-spin-packages">At Eko Spin, Ikate Elegushi</h3>
+        <div className="pk-grid three">
+          {ekoSpinPackages.map((k) => <Panel key={k.n} k={k} venue="Eko Spin, Ikate Elegushi" />)}
         </div>
       </div>
     </section>
